@@ -6,15 +6,22 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import javax.swing.JPasswordField;
+import java.awt.Color;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class AppWindow extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-	private JTextField textField;
-	private JTextField textField_1;
-
+	private JTextField UsernameField;
+	private JPasswordField PasswordField;
+	private String username = "Vanny";
+	private String password = "123";
+	
 	/**
 	 * Launch the application.
 	 */
@@ -35,30 +42,47 @@ public class AppWindow extends JFrame {
 	 * Create the frame.
 	 */
 	public AppWindow() {
+		getContentPane().setBackground(new Color(128, 255, 255));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		getContentPane().setLayout(null);
 		
-		JLabel lblNewLabel = new JLabel("New label");
-		lblNewLabel.setBounds(6, 6, 61, 16);
-		contentPane.add(lblNewLabel);
+		JLabel Vanny = new JLabel("Username");
+		Vanny.setBounds(23, 50, 75, 14);
+		getContentPane().add(Vanny);
 		
-		textField = new JTextField();
-		textField.setBounds(79, 1, 130, 26);
-		contentPane.add(textField);
-		textField.setColumns(10);
+		UsernameField = new JTextField();
+		UsernameField.setBounds(23, 75, 96, 20);
+		getContentPane().add(UsernameField);
+		UsernameField.setColumns(10);
 		
-		JLabel lblNewLabel_1 = new JLabel("New label");
-		lblNewLabel_1.setBounds(6, 40, 61, 16);
-		contentPane.add(lblNewLabel_1);
+		JLabel lblNewLabel = new JLabel("Password");
+		lblNewLabel.setBounds(23, 106, 96, 14);
+		getContentPane().add(lblNewLabel);
 		
-		textField_1 = new JTextField();
-		textField_1.setBounds(79, 35, 130, 26);
-		contentPane.add(textField_1);
-		textField_1.setColumns(10);
+		PasswordField = new JPasswordField();
+		PasswordField.setBounds(23, 131, 96, 20);
+		getContentPane().add(PasswordField);
+		
+		JButton LoginButton = new JButton("Login");
+		LoginButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				handleLogin();
+			}
+		});
+		LoginButton.setBounds(23, 162, 96, 22);
+		getContentPane().add(LoginButton);
 
 	}
+	
+		private void handleLogin () {
+		String inputUsername = UsernameField.getText();
+		String inputPassword = new String(PasswordField.getPassword());	
+		if (username.equals(inputUsername) && password.equals(inputPassword)) {
+			JOptionPane.showMessageDialog(this, "Login Berhasil!");	
+			return;
+		}
+		
+		JOptionPane.showMessageDialog(this, "Identitas Salah!");
+		}
 }
